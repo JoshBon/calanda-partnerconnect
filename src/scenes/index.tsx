@@ -4,6 +4,8 @@ import {DemoCue} from '../components/DemoCue';
 import {KickerTitle} from '../components/ui';
 import Scene01 from './Scene01';
 import Scene02 from './Scene02';
+import Scene03 from './Scene03';
+import Scene04 from './Scene04';
 import Scene06 from './Scene06';
 
 export interface SceneProps { scene: SceneBase; step: number }
@@ -25,6 +27,8 @@ function Placeholder({scene}: SceneProps) {
 const REGISTRY: Record<string, ComponentType<SceneProps>> = {
   'scene-1': Scene01,
   'scene-2': Scene02,
+  'scene-3': Scene03,
+  'scene-4': Scene04,
   'scene-6': Scene06,
   'scene-7': DemoScene,
   'scene-9': DemoScene,

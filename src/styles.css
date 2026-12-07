@@ -388,3 +388,56 @@ a { color: inherit; }
 .caption-area { margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding-top: var(--space-xs); }
 .legend { color: var(--ink-muted); }
 .legend .assumption-mark { vertical-align: baseline; }
+
+/* ─── Phase 2: weitere Bausteine ───────────────────────────────────────── */
+
+.segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-full); background: var(--surface-card); }
+.seg-btn { height: 28px; padding: 0 12px; border-radius: var(--radius-full); color: var(--ink); white-space: nowrap; }
+.seg-btn:hover { background: var(--line); }
+.seg-btn.is-on { background: var(--soot); color: var(--cream); }
+[data-theme="dark"] .seg-btn.is-on { background: var(--cream); color: var(--soot); }
+
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { text-align: left; font-weight: 700; color: var(--ink-muted); padding: 0 8px 4px 0; border-bottom: 1px solid var(--line); }
+.data-table td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table.is-dense td { padding: 2px 8px 2px 0; }
+.data-table tfoot td { font-weight: 700; border-bottom: 0; padding-top: 6px; }
+.data-table .num { text-align: right; padding-right: 0; padding-left: 8px; white-space: nowrap; }
+
+.info-card { display: flex; flex-direction: column; gap: 6px; }
+.info-card .card-title { margin-bottom: 2px; }
+.step-mail { vertical-align: -2px; margin-right: 4px; }
+.row { display: flex; gap: var(--space-m); }
+.grow { flex: 1; min-width: 0; }
+.bottom-row { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-m); }
+.bottom-row .caption-area { margin-top: 0; }
+.accent { color: var(--accent-text); }
+
+/* 3 · Systembild */
+.s03-bar { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.s03-chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-m); margin-top: 16px; }
+.s03-cell { position: relative; display: flex; }
+.s03-node { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: var(--space-s); border-radius: var(--radius-m); transition: background-color var(--dur), opacity var(--dur); }
+.s03-node.is-live { background: var(--surface-card); }
+.s03-node.is-later { border: 1px dashed var(--ink-muted); }
+.s03-node.is-later .card-title, .s03-line.is-off { color: var(--ink-muted); }
+.s03-line .stage-pill { margin-right: 4px; vertical-align: 1px; }
+.s03-arrow { position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); }
+.s03-modules { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.s03-module { display: inline-flex; align-items: center; gap: var(--space-xs); height: 36px; padding: 0 8px 0 14px; border-radius: var(--radius-full); }
+.s03-module.is-live { background: var(--surface-card); }
+.s03-module.is-later { border: 1px dashed var(--ink-muted); color: var(--ink-muted); }
+.s03-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); margin-top: 20px; }
+.s03-principle { display: flex; gap: 12px; align-items: flex-start; }
+.s03-principle .body { margin-bottom: 6px; }
+
+/* 4 · Marcos Weg */
+.s04-row { margin-top: 24px; align-items: stretch; }
+.s04-persona { width: 277px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+.s04-who { display: flex; align-items: center; gap: 12px; }
+.s04-team { margin-top: auto; }
+.s04-moments { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
+.s04-moments .step-item { padding: 0 4px; }
+.s04-moment { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 0 12px; border-radius: var(--radius-m); text-align: center; }
+.s04-moment:hover { background: var(--surface-card); }
+.s04-pills { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 4px; }

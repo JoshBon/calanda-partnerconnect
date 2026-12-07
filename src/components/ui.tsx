@@ -1,5 +1,7 @@
 // Gemeinsame Bausteine des Design-Systems «Caleira Pitch». Farben nur über Tokens (styles.css).
-import {useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {Mail} from 'lucide-react';
+import type {Table} from '../content/scenes.de';
 import {ASSUMPTION_LEGEND, type ExceptionBox as ExceptionData, type Kpi, type SceneBase, type Stage, type StagePillGroup, type Statement, type Step} from '../content/scenes.de';
 import {ReducedMotion} from '../lib/util';
 import {hasMarkup, Rich, usesAssumptions} from './Rich';
@@ -46,17 +48,17 @@ export function StepCircle({children, soot = false}: {children: ReactNode; soot?
 }
 
 /** Schrittfolge mit Kreisen, 1,5 px Verbindungslinie, Akteur und optional Stufen-Pill. shown = Anzahl sichtbarer Schritte. */
-export function StepRow({steps, shown, kpiLabel = 'KPI-Messpunkt'}: {steps: Step[]; shown: number; kpiLabel?: string}) {
+export function StepRow({steps, shown, kpiLabel = 'KPI-Messpunkt', soot}: {steps: Step[]; shown: number; kpiLabel?: string; soot?: number}) {
   return (
     <ol className="step-row" style={{'--n': steps.length} as CSSProperties}>
       {steps.map((s, i) => (
         <li key={i} className={`step-item reveal ${i < shown ? 'is-shown' : ''}`} aria-hidden={i >= shown} inert={i >= shown}>
           <div className="step-head">
             {s.kpi && <span className="kicker step-kpi">{kpiLabel}</span>}
-            <StepCircle>{i + 1}</StepCircle>
+            <StepCircle soot={soot === i}>{i + 1}</StepCircle>
           </div>
           <p className="body step-text"><Rich text={s.text}/></p>
-          <p className="caption step-actor">{s.actor}</p>
+          <p className="caption step-actor">{s.mail && <Mail size={12} aria-label="Mail" className="step-mail"/>}{s.actor}</p>
           {s.pill && <StagePill stage={s.pill}/>}
         </li>
       ))}
@@ -90,10 +92,10 @@ export function CountUp({value, run}: {value: string; run: boolean}) {
 }
 
 /** KPI-Kachel: Zahl, eine Zeile Text, optional Detail. key = die eine Schlüsselzahl der Szene (gross, ember). */
-export function KpiTile({kpi, run = true}: {kpi: Kpi; run?: boolean}) {
+export function KpiTile({kpi, run = true, compact = false}: {kpi: Kpi; run?: boolean; compact?: boolean}) {
   return (
     <div className={`kpi-tile ${kpi.key ? 'is-key' : ''}`}>
-      <p className={`${kpi.key ? 'kpi-xl' : 'kpi'} kpi-value`}>{hasMarkup(kpi.value) ? <Rich text={kpi.value}/> : <CountUp value={kpi.value} run={run}/>}</p>
+      <p className={`${kpi.key && !compact ? 'kpi-xl' : 'kpi'} kpi-value`}>{hasMarkup(kpi.value) ? <Rich text={kpi.value}/> : <CountUp value={kpi.value} run={run}/>}</p>
       <p className="body kpi-label">{kpi.label}</p>
       {kpi.detail && <p className="caption kpi-detail">{kpi.detail}</p>}
     </div>
@@ -114,7 +116,7 @@ export function StatementBox({statement}: {statement: Statement}) {
 export function ExceptionBox({data}: {data: ExceptionData}) {
   return (
     <div className="exception">
-      <p className="kicker exception-title">{data.title}</p>
+      {data.title && <p className="kicker exception-title">{data.title}</p>}
       {data.lines.map((l, i) => <p key={i} className="body"><Rich text={l}/></p>)}
     </div>
   );
@@ -132,6 +134,50 @@ export function CaptionArea({scene, children}: {scene: SceneBase; children?: Rea
     <div className="caption-area">
       {children}
       {legend && <p className="caption legend"><sup className="assumption-mark">A</sup> {ASSUMPTION_LEGEND.replace(/^A /, '')}</p>}
+    </div>
+  );
+}
+
+/** Umschalter (z. B. MVP / Stufe 2 …). Klicks wechseln nie die Szene. */
+export function Segmented<T extends string>({label, options, value, onChange}: {label: string; options: {id: T; label: string}[]; value: T; onChange: (v: T) => void}) {
+  return (
+    <div className="segmented" role="radiogroup" aria-label={label}>
+      {options.map(o => (
+        <button key={o.id} role="radio" aria-checked={value === o.id} className={`body seg-btn ${value === o.id ? 'is-on' : ''}`} onClick={() => onChange(o.id)}>{o.label}</button>
+      ))}
+    </div>
+  );
+}
+
+/** Zustand, den «Weiter» vorgibt und ein Klick vorübergehend überschreibt (bis zum nächsten Schritt). */
+export function useStepped<T>(fromStep: T, step: number): [T, (v: T) => void] {
+  const [override, setOverride] = useState<{v: T} | null>(null);
+  useEffect(() => setOverride(null), [step]);
+  return [override ? override.v : fromStep, (v: T) => setOverride({v})];
+}
+
+/** Tabelle mit Summenzeile; Zahlenspalten rechtsbündig. */
+export function DataTable({table, numeric = [], dense = false, className = ''}: {table: Table; numeric?: number[]; dense?: boolean; className?: string}) {
+  const cls = dense ? 'caption' : 'body';
+  const al = (i: number) => (numeric.includes(i) ? 'num' : undefined);
+  return (
+    <table className={`data-table ${dense ? 'is-dense' : ''} ${className}`}>
+      <thead><tr>{table.head.map((h, i) => <th key={i} className={`${cls} ${al(i) ?? ''}`}>{h}</th>)}</tr></thead>
+      <tbody>
+        {table.rows.map((r, ri) => <tr key={ri}>{r.map((c, i) => <td key={i} className={`${cls} ${al(i) ?? ''}`}><Rich text={c}/></td>)}</tr>)}
+      </tbody>
+      {table.total && <tfoot><tr>{table.total.map((c, i) => <td key={i} className={`${cls} ${al(i) ?? ''}`}><Rich text={c}/></td>)}</tr></tfoot>}
+    </table>
+  );
+}
+
+/** Karte mit Titel und Zeilen (Text mit Markierungen). */
+export function InfoCard({title, lines, dense = false, className = '', children}: {title?: ReactNode; lines?: string[]; dense?: boolean; className?: string; children?: ReactNode}) {
+  return (
+    <div className={`card info-card ${className}`}>
+      {title && <p className="card-title">{title}</p>}
+      {lines?.map((l, i) => <p key={i} className={dense ? 'caption' : 'body'}><Rich text={l}/></p>)}
+      {children}
     </div>
   );
 }

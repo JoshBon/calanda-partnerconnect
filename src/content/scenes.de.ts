@@ -102,7 +102,7 @@ export interface Kpi { value: string; label: string; detail?: string; key?: bool
 export interface Step { text: string; actor: string; pill?: Stage; kpi?: boolean; mail?: boolean }
 export interface Card { title: string; lines: string[] }
 export interface Drawer { title: string; items: string[]; link?: { label: string; href: string } }
-export interface ExceptionBox { title: string; lines: string[] }
+export interface ExceptionBox { title?: string; lines: string[] }
 export interface Statement { kicker: string; text: string }
 export interface DemoCue {
   chapterNo: number;
