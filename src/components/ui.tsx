@@ -1,9 +1,9 @@
 // Gemeinsame Bausteine des Design-Systems «Caleira Pitch». Farben nur über Tokens (styles.css).
 import {useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
-import {Mail} from 'lucide-react';
+import {ArrowRight, Mail} from 'lucide-react';
 import type {Table} from '../content/scenes.de';
 import {ASSUMPTION_LEGEND, type ExceptionBox as ExceptionData, type Kpi, type SceneBase, type Stage, type StagePillGroup, type Statement, type Step} from '../content/scenes.de';
-import {ReducedMotion} from '../lib/util';
+import {Navigate, ReducedMotion} from '../lib/util';
 import {hasMarkup, Rich, usesAssumptions} from './Rich';
 
 const STAGE_KEY: Record<Stage, string> = {'MVP': 'mvp', 'Stufe 2': 's2', 'Stufe 3': 's3', 'KI-Pilot': 'ki'};
@@ -179,5 +179,15 @@ export function InfoCard({title, lines, dense = false, className = '', children}
       {lines?.map((l, i) => <p key={i} className={dense ? 'caption' : 'body'}><Rich text={l}/></p>)}
       {children}
     </div>
+  );
+}
+
+/** Sprung zu einer anderen Szene (meist Backup). Wechselt die Szene nur auf Klick. */
+export function LinkChip({link}: {link: {label: string; href: string}}) {
+  const navigate = useContext(Navigate);
+  return (
+    <button className="chip body link-chip" onClick={() => navigate(link.href)}>
+      {link.label} <ArrowRight size={16} aria-hidden/>
+    </button>
   );
 }
