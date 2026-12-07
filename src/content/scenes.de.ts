@@ -684,7 +684,7 @@ export const s16 = scene({
       ],
       link: { label: 'Annahmen zum Servicefall (B7)', href: '#backup-7' },
     } as Drawer,
-    recommendation: 'Empfehlung: Im MVP ohne KI starten. Die KI kommt nur, wenn der Pilot alle drei Ziele erreicht.',
+    recommendation: { kicker: 'Empfehlung', text: 'Im MVP ohne KI starten. Die KI kommt nur, wenn der Pilot alle drei Ziele erreicht.' } as Statement,
   },
 });
 
