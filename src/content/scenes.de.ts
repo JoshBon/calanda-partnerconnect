@@ -955,7 +955,7 @@ export const b1 = scene({
 export const b2 = scene({
   ...backupBase, id: 'backup-2', label: 'B2', sourceSlides: [26],
   kicker: 'Anhang · Übersicht für das Team', title: 'Was kommt wann: R1–R8 nach Stufen',
-  steps: ['Übersicht'],
+  steps: ['MVP', 'Stufe 2', 'Stufe 3', 'KI-Pilot'],
   notes: { kernaussage: 'Was kommt wann: R1–R8 nach Stufen.', kernaussageDerived: true, script: '' },
   body: {
     stages: [
@@ -987,7 +987,7 @@ export const b2 = scene({
 export const b3 = scene({
   ...backupBase, id: 'backup-3', label: 'B3', sourceSlides: [27],
   kicker: 'Anhang · Vorbereitung für Fragen', title: 'Was funktioniert wann? Die Journeys je Ausbaustufe',
-  steps: ['Matrix'],
+  steps: ['Nur MVP', '+ Stufe 2', 'Zielbild'],
   notes: { kernaussage: 'Fehlt eine Stufe noch, läuft der Schritt wie heute oder über die persönliche Ansprechperson.', kernaussageDerived: true, script: '' },
   body: {
     columns: [

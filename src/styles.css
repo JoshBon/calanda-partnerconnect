@@ -567,3 +567,41 @@ a { color: inherit; }
 .s22-asks ol { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .s22-asks li { display: flex; align-items: center; gap: 12px; }
 .s22-closing { margin-top: 4px; }
+
+/* ─── Backup-Szenen ────────────────────────────────────────────────────── */
+.b-foot { margin-top: auto; padding-top: var(--space-xs); }
+.b-row { margin-top: 12px; align-items: flex-start; }
+.b-stack { display: flex; flex-direction: column; gap: var(--space-s); }
+.b-list { gap: 2px; }
+.b-list li { padding-left: 12px; }
+.b-sections { columns: 3; column-gap: var(--space-m); margin-top: 10px; }
+.b-sections .info-card { margin-bottom: 6px; gap: 3px; padding: 10px 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.b-sections .card-title, .b-sections li { break-inside: avoid; }
+.b-sections .card-title { break-after: avoid; }
+.b-sections .b-list li:first-child { break-before: avoid; }
+
+.b1-table { margin-top: 16px; }
+.b1-table td { vertical-align: middle; padding-top: 5px; padding-bottom: 5px; }
+.b1-table td:nth-child(4) { white-space: nowrap; }
+
+.b2-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-s); margin-top: 12px; }
+.b2-stage { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 10px; border-radius: var(--radius-m); border: 1px solid var(--line); text-align: left; }
+.b2-stage:hover { background: var(--surface-card); }
+.b2-stage.is-on { background: var(--surface-card); border-color: var(--ink); }
+.b2-when { font-weight: 700; }
+.b2-items { display: grid; gap: var(--space-s); margin-top: 10px; }
+.b2-item { gap: 4px; padding: 12px; }
+
+.b3-bar { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.b3-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-s); margin-top: var(--space-s); }
+.b3-grid .info-card { gap: 4px; }
+
+.b8-col { gap: 4px; }
+.b8-sources { width: 428px; flex: none; }
+.b8-col .data-table.is-dense td { padding-top: 1px; padding-bottom: 1px; }
+.b8-col .data-table th { padding-bottom: 2px; }
+.b8-col .data-table tfoot td { padding-top: 2px; }
+.b8-col th .stage-pill { margin-right: 4px; vertical-align: 1px; }
+.b8-col .b-list { gap: 2px; }
+.b-overall { margin-top: auto; padding-top: 2px; }
+.b8-row { margin-top: 8px; }

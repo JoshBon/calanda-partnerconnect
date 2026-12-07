@@ -157,12 +157,12 @@ export function useStepped<T>(fromStep: T, step: number): [T, (v: T) => void] {
 }
 
 /** Tabelle mit Summenzeile; Zahlenspalten rechtsbündig. */
-export function DataTable({table, numeric = [], dense = false, className = ''}: {table: Table; numeric?: number[]; dense?: boolean; className?: string}) {
+export function DataTable({table, numeric = [], dense = false, className = '', headFirst}: {table: Table; numeric?: number[]; dense?: boolean; className?: string; headFirst?: ReactNode}) {
   const cls = dense ? 'caption' : 'body';
   const al = (i: number) => (numeric.includes(i) ? 'num' : undefined);
   return (
     <table className={`data-table ${dense ? 'is-dense' : ''} ${className}`}>
-      <thead><tr>{table.head.map((h, i) => <th key={i} className={`${cls} ${al(i) ?? ''}`}>{h}</th>)}</tr></thead>
+      <thead><tr>{table.head.map((h, i) => <th key={i} className={`${cls} ${al(i) ?? ''}`}>{i === 0 && headFirst ? headFirst : h}</th>)}</tr></thead>
       <tbody>
         {table.rows.map((r, ri) => <tr key={ri}>{r.map((c, i) => <td key={i} className={`${cls} ${al(i) ?? ''}`}><Rich text={c}/></td>)}</tr>)}
       </tbody>
