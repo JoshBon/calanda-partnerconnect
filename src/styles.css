@@ -441,3 +441,12 @@ a { color: inherit; }
 .s04-moment { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 0 12px; border-radius: var(--radius-m); text-align: center; }
 .s04-moment:hover { background: var(--surface-card); }
 .s04-pills { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 4px; }
+
+/* 5 · Evidenz */
+.s05-refs { margin-top: 24px; }
+.s05-refs > .reveal { display: flex; }
+.s05-card { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.s05-head { display: flex; gap: var(--space-s); align-items: flex-start; }
+.s05-value { color: var(--ink); flex: none; min-width: 96px; white-space: nowrap; }
+.s05-source { margin-top: auto; }
+.s05-targets { margin-top: 20px; display: flex; flex-direction: column; gap: var(--space-xs); }
