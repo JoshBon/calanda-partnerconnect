@@ -8,6 +8,9 @@ import Scene03 from './Scene03';
 import Scene04 from './Scene04';
 import Scene05 from './Scene05';
 import Scene06 from './Scene06';
+import Scene08 from './Scene08';
+import Scene10 from './Scene10';
+import Scene11 from './Scene11';
 
 export interface SceneProps { scene: SceneBase; step: number }
 
@@ -33,6 +36,9 @@ const REGISTRY: Record<string, ComponentType<SceneProps>> = {
   'scene-5': Scene05,
   'scene-6': Scene06,
   'scene-7': DemoScene,
+  'scene-8': Scene08,
+  'scene-10': Scene10,
+  'scene-11': Scene11,
   'scene-9': DemoScene,
   'scene-12': DemoScene,
   'scene-15': DemoScene,

@@ -379,6 +379,7 @@ a { color: inherit; }
   color: inherit; text-decoration: underline dotted var(--ink-muted);
   text-decoration-thickness: 1.5px; text-underline-offset: 3px;
 }
+.assumption.is-short { white-space: nowrap; }
 .assumption:hover { text-decoration-color: var(--accent-text); }
 .assumption-mark {
   font: var(--text-caption); font-weight: 700;
@@ -450,3 +451,25 @@ a { color: inherit; }
 .s05-value { color: var(--ink); flex: none; min-width: 96px; white-space: nowrap; }
 .s05-source { margin-top: auto; }
 .s05-targets { margin-top: 20px; display: flex; flex-direction: column; gap: var(--space-xs); }
+
+/* Problem · Lösung · Ziel */
+.psg { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); margin-top: 32px; }
+.psg-col { display: flex; }
+.psg-card { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 220px; }
+.psg-value { color: var(--ember); white-space: nowrap; }
+
+/* 8 · Heizsaison-Regeln */
+.s08-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s) var(--space-m); margin-top: 20px; }
+.s08-timeline { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.s08-dot { width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--ink-muted); flex: none; }
+.s08-dot.is-start { background: var(--ember); }
+.s08-line { flex: 1; height: 1.5px; background: var(--line); position: relative; }
+.s08-line .caption { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); white-space: nowrap; }
+.s08-ends { display: flex; justify-content: space-between; }
+.s08-motto { list-style: none; }
+.bullets .s08-motto { padding-left: 0; }
+.bullets .s08-motto::before { display: none; }
+
+/* 11 · Bestellung, ERP-Ausfall */
+.s11-left { width: 579px; }
+.s11-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }

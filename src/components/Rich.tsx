@@ -30,7 +30,7 @@ export function Rich({text}: {text: string}) {
     } else {
       const href = m[4];
       parts.push(
-        <a key={m.index} className="assumption" href={href} title={`Annahme, Herleitung: ${backupLabel(href)}`}
+        <a key={m.index} className={`assumption ${m[3].length <= 24 ? 'is-short' : ''}`} href={href} title={`Annahme, Herleitung: ${backupLabel(href)}`}
           onClick={e => { e.preventDefault(); e.stopPropagation(); navigate(href); }}>
           {m[3]}<sup className="assumption-mark" aria-label="Annahme">A</sup>
         </a>,

@@ -509,8 +509,6 @@ export const s11 = scene({
         'Automatischer Retry. Schickt Marco nochmals, entsteht kein Doppelauftrag.',
       ],
     } as ExceptionBox,
-    /** Kurzlabels für den Ausnahmepfad (unter Schritt 5). */
-    exceptionPath: ['Warteschlange', '«In Übertragung»', 'Automatischer Retry', 'Kein Doppelauftrag'],
     drawer: {
       title: 'Daten und Systeme',
       items: [
