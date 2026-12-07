@@ -144,3 +144,20 @@ Sichtbar in der Kapitelübersicht (pro Szene und Blockzeile unten) und im Presen
 - ☐ **Szene 1:** Markenmotiv (Bögen) statt Ofenbild. Das Ofenbild ist für Szene 22 vorgesehen.
 - ☐ **Timer** startet automatisch beim ersten «Weiter» auf Szene 1. Zurücksetzen über Notizen oder Presenter-Fenster.
 - Schriften: Auf dem Mac ohne Office fehlen Aptos und Calibri; die Screenshots zeigen den System-Fallback. Es gab keinen Überlauf und nichts unter 11 px. Auf dem Schul-PC (Windows mit Office) erscheint Aptos.
+
+## 11. Phase 2 (alle Szenen und Backups)
+
+Alle 22 Hauptszenen und B1–B8 sind gebaut. Jede Szene wurde im Endzustand bei 1920 × 1080 geprüft: kein Überlauf, nichts unter 11 px. Der Nutzenrechner hat 5 Tests; alle Werte aus dem Deck sind abgesichert.
+
+Bitte abnehmen:
+
+- ☐ **Szene 3:** Was später kommt, ist gestrichelt mit grauem Text. Die Stufen-Pills bleiben voll farbig. Ein Klick auf eine Stufe gilt bis zum nächsten «Weiter»; danach zeigt die Szene wieder das MVP.
+- ☐ **Szene 11:** Mit «Weiter» schaltet der letzte Schritt auf «ERP fällt aus». Die Übergabe (Schritt 5) wird dann dunkel, und der Ausnahmefall erscheint. Die Kurzlabels für den Ausnahmepfad (Warteschlange …) sind gestrichen, weil die Ausnahme-Box dasselbe sagt.
+- ☐ **Szene 16:** Die Empfehlung steht als StatementBox mit dem Kicker «Empfehlung». Der Text ist unverändert, nur ohne das vorangestellte «Empfehlung:».
+- ☐ **Szene 17:** Der Schlusssatz «Das ERP bleibt bestehen …» steht als StatementBox. Den Kicker **«Grundsatz»** haben wir ergänzt; er steht nicht im Deck. Ein Klick auf ein Datenobjekt zeigt die Spalte «Andere Systeme».
+- ☐ **Szene 18:** Der Rechner steht neben der Nutzenrechnung und startet mit den Werten aus dem Deck (60 %, 5 Min., 2 Partner). Die Formularnutzung geht in 10er-Schritten von 30 bis 90 %; Partner pro Monat von 1 bis 5.
+- ☐ **Szene 19:** Unter den Monaten stehen nur Monat und Ziel. Freigabe, Kriterium und Rolle erscheinen beim Klick auf einen Monat in einer Schublade, weil die Folie sonst nicht auf eine Seite passt.
+- ☐ **Szene 21:** «Weiter» öffnet ein Risiko nach dem anderen; ein Klick auf eine Karte öffnet sie sofort.
+- ☐ **Szene 22:** Das Ofenbild steht rechts, der Text links. Die Zielzeile ist in Amber.
+- ☐ **B2 und B3** haben je einen Schritt pro Stufe (B2: MVP, Stufe 2, Stufe 3, KI-Pilot; B3: Nur MVP, + Stufe 2, Zielbild). Der Umschalter macht dasselbe per Klick. Bei mindestens 11 px passt nicht alles auf eine Seite. **Für Phase 3:** Im PDF bekommen B2 und B3 eine Seite pro Stufe, statt nur den Endzustand zu zeigen.
+- ☐ **B5–B7** laufen in drei Spalten; eine Karte darf über eine Spalte hinaus weiterlaufen. **B8** hat beide Stufen nebeneinander und Gesamtbild sowie Quellen am Fuss.
