@@ -161,3 +161,16 @@ Bitte abnehmen:
 - ☐ **Szene 22:** Das Ofenbild steht rechts, der Text links. Die Zielzeile ist in Amber.
 - ☐ **B2 und B3** haben je einen Schritt pro Stufe (B2: MVP, Stufe 2, Stufe 3, KI-Pilot; B3: Nur MVP, + Stufe 2, Zielbild). Der Umschalter macht dasselbe per Klick. Bei mindestens 11 px passt nicht alles auf eine Seite. **Für Phase 3:** Im PDF bekommen B2 und B3 eine Seite pro Stufe, statt nur den Endzustand zu zeigen.
 - ☐ **B5–B7** laufen in drei Spalten; eine Karte darf über eine Spalte hinaus weiterlaufen. **B8** hat beide Stufen nebeneinander und Gesamtbild sowie Quellen am Fuss.
+
+## 12. Phase 3 (Presenter, PDF, QA) · ohne Rückfrage entschieden
+
+Diese Punkte habe ich in der Nacht entschieden, weil niemand zum Fragen da war. Bitte prüfen:
+
+- ☐ **PDF:** `npm run export:pdf` rendert die Druckansicht `?print=1` mit 35 Seiten: 22 Hauptszenen im Endzustand, B1, B2 ×4, B3 ×3 und B4–B8.
+  - Knöpfe für Schubladen und Sprünge sind im PDF ausgeblendet. Was nur in Schubladen steht, fehlt deshalb im PDF: Daten und Systeme, Methodik & Annahmen, Rollen (Szene 20), Technik im Pilot und die Monatskriterien (Szene 19). Fast alles davon steht auch in B4–B8.
+  - Umschalter zeigen den Endzustand: Szene 3 MVP, Szene 11 «ERP fällt aus», Szene 16 «Mit KI».
+- ☐ **PDF im Repo:** `public/Caleira_PartnerConnect_Pitch.pdf` (rund 0,9 MB) ist eingecheckt, damit der Download im Modal auch offline und auf Vercel funktioniert. Nach jeder Textänderung bitte `npm run export:pdf` neu laufen lassen.
+- ☐ **Browser für die Tests:** `npm run test:e2e` nutzt standardmässig das mitgelieferte Chromium, weil auf diesem Mac kein Chrome installiert ist. Für Chrome oder Edge: `PW_CHANNELS=chrome,msedge npm run test:e2e`.
+- ☐ **Schriften:** Auf dem Mac, auf dem gebaut wurde, fehlen Aptos und Calibri. Alle Prüfungen liefen deshalb mit system-ui (San Francisco), das breiter als Calibri ist. Bitte trotzdem einmal auf dem Präsentations-PC durchklicken (`npm run qa` geht auch dort).
+- ☐ **README:** Für den Offline-Betrieb steht dort jetzt `npm run preview` statt `npx serve`, weil `npx serve` beim ersten Start Internet braucht.
+- ☐ **Vercel:** weiterhin ungelöst. Gepusht ist nur auf den Fork `JoshBon/calanda-partnerconnect`, Branch `redesign`. Für eine Vorschau braucht es entweder einen Draft-PR an `mabehere/calanda-partnerconnect` oder Push-Rechte von Maik.
