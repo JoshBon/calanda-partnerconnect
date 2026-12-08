@@ -174,3 +174,9 @@ Diese Punkte habe ich in der Nacht entschieden, weil niemand zum Fragen da war. 
 - ☐ **Schriften:** Auf dem Mac, auf dem gebaut wurde, fehlen Aptos und Calibri. Alle Prüfungen liefen deshalb mit system-ui (San Francisco), das breiter als Calibri ist. Bitte trotzdem einmal auf dem Präsentations-PC durchklicken (`npm run qa` geht auch dort).
 - ☐ **README:** Für den Offline-Betrieb steht dort jetzt `npm run preview` statt `npx serve`, weil `npx serve` beim ersten Start Internet braucht.
 - ☐ **Vercel:** weiterhin ungelöst. Gepusht ist nur auf den Fork `JoshBon/calanda-partnerconnect`, Branch `redesign`. Für eine Vorschau braucht es entweder einen Draft-PR an `mabehere/calanda-partnerconnect` oder Push-Rechte von Maik.
+
+## 13. Animationen und B9 (Branch `motion-polish`)
+
+- ☐ **Animationen ohne neue Pakete:** Beim Szenenwechsel kommen die Blöcke nacheinander herein; Karten-Gruppen erscheinen einzeln; Verbindungslinien in Schrittfolgen zeichnen sich; Szene 3 lässt beim Stufenwechsel die Pfeile von links nach rechts laufen; Szene 18 zeigt zuerst «heute», dann das Ziel; geänderte Werte im Rechner leuchten kurz auf; Szene 22 hat eine leicht flackernde Glut im Ofen. Alles aus bei «Motion aus», bei prefers-reduced-motion und im PDF. Keine 3D-Animationen (Wunsch des Teams).
+- ☐ **B9 «So haben wir gearbeitet» (Anhang C):** neu, nicht im Deck, Titel und Text sind ein Vorschlag. Inhalt: Ablauf in fünf Schritten, was die KI gemacht hat, was das Team verantwortet, was automatisch geprüft wird, Grundsatz mit Verweis auf Szene 16. Bitte prüfen, ob der Ablauf so stimmt (v. a. Schritte 1–3 und wer was gemacht hat). B4 verlinkt jetzt im KI-Absatz auf B9.
+- ☐ **PDF:** jetzt 36 Seiten (B9 am Schluss).

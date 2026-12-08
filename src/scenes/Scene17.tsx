@@ -23,7 +23,7 @@ export default function Scene17({step}: SceneProps) {
             </div>
           ))}
         </div>
-        <Reveal show={step >= 1} className="s17-cards">
+        <Reveal show={step >= 1} className="s17-cards stagger">
           {b.cards.map(c => <InfoCard key={c.title} title={c.title} lines={c.lines} dense/>)}
         </Reveal>
       </div>

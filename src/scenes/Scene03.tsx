@@ -34,7 +34,7 @@ export default function Scene03({step}: SceneProps) {
                   </p>
                 ))}
               </div>
-              {i < b.nodes.length - 1 && <ChevronRight className="s03-arrow" size={20} aria-hidden/>}
+              {i < b.nodes.length - 1 && <ChevronRight key={view} className="s03-arrow" size={20} aria-hidden style={{'--i': i} as React.CSSProperties}/>}
             </div>
           );
         })}
@@ -47,7 +47,7 @@ export default function Scene03({step}: SceneProps) {
           </span>
         ))}
       </div>
-      <Reveal show={step >= 1} className="s03-principles">
+      <Reveal show={step >= 1} className="s03-principles stagger">
         {b.principles.map((p, i) => (
           <div key={p.text} className="s03-principle">
             <StepCircle>{i + 1}</StepCircle>

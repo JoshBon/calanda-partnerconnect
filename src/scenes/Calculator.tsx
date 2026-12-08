@@ -37,9 +37,9 @@ export function Calculator() {
         </span>
       </div>
       <dl className="calc-out" aria-live="polite">
-        <div><dt className="caption muted">Unvollständig</dt><dd className="card-title">{r.ratePct} % · {r.n} Fälle</dd></div>
-        <div><dt className="caption muted">Service-Kapazität</dt><dd className="card-title">CHF {chf(r.chfPerMonth)} / Monat</dd></div>
-        <div><dt className="caption muted">Break-even je Partner</dt><dd className="card-title">CHF {chf(r.breakEven)} / Jahr</dd></div>
+        <div><dt className="caption muted">Unvollständig</dt><dd key={`${r.ratePct}/${r.n}`} className="card-title calc-tick">{r.ratePct} % · {r.n} Fälle</dd></div>
+        <div><dt className="caption muted">Service-Kapazität</dt><dd key={r.chfPerMonth} className="card-title calc-tick">CHF {chf(r.chfPerMonth)} / Monat</dd></div>
+        <div><dt className="caption muted">Break-even je Partner</dt><dd key={r.breakEven} className="card-title calc-tick">CHF {chf(r.breakEven)} / Jahr</dd></div>
       </dl>
       <p className="caption muted">{CALCULATOR.label}</p>
     </div>

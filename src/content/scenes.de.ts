@@ -74,7 +74,7 @@ export interface Timing {
 }
 
 export interface SceneBase<B = unknown> {
-  /** URL-Anker: scene-1 … scene-22, backup-1 … backup-8 */
+  /** URL-Anker: scene-1 … scene-22, backup-1 … backup-9 */
   id: string;
   /** Kurzlabel für Übersicht und Presenter, z. B. «05» oder «B3». */
   label: string;
@@ -1051,7 +1051,7 @@ export const b4 = scene({
       'Tagessatz: beyondweb.ch (100 Schweizer Webagenturen, Ø CHF 166/h), clutch.co (Salesforce-Partner Schweiz)',
     ],
     aiTitle: 'KI-Nutzung in der Vorbereitung',
-    ai: 'Claude für Struktur, Textentwürfe, klickbaren Prototyp und Rechnungen. Alle Inhalte vom Team geprüft und verantwortet.',
+    ai: 'Claude für Struktur, Textentwürfe, klickbaren Prototyp und Rechnungen. Alle Inhalte vom Team geprüft und verantwortet. Ablauf: [B9](#backup-9)',
   },
 });
 
@@ -1239,6 +1239,28 @@ export const b8 = scene({
   },
 });
 
+export const b9 = scene({
+  ...backupBase, id: 'backup-9', label: 'B9', sourceSlides: [], titleStatus: 'proposal',
+  kicker: 'Anhang C', title: 'So haben wir gearbeitet',
+  steps: ['Ablauf'],
+  notes: { kernaussage: 'KI hat beschleunigt, das Team hat entschieden und geprüft.', kernaussageDerived: true, script: 'Nur auf Nachfrage zeigen. Brücke zu Szene 16: dieselbe Regel wie im KI-Pilot.' },
+  body: {
+    steps: [
+      { text: 'Case und Raster analysiert', actor: 'Team' },
+      { text: 'Deck als einzige Quelle für alle Zahlen', actor: 'Team · mit Claude' },
+      { text: 'Klickbarer Prototyp der Abläufe', actor: 'Team · mit Claude' },
+      { text: 'Web-Präsentation gebaut, dann neu gestaltet', actor: 'Claude Code · Team prüft' },
+      { text: 'Validiert: Zahlen gegen das Deck geprüft', actor: 'Team' },
+    ] as Step[],
+    cards: [
+      { title: 'Was die KI gemacht hat', lines: ['Struktur und Textentwürfe', 'Code für Web-Präsentation und Prototyp', 'Rechnungen aufbereitet'] },
+      { title: 'Was das Team verantwortet', lines: ['Alle Zahlen und Empfehlungen', 'KI ändert keine Zahlen, Unklares geht ans Team', 'Freigabe jeder Szene'] },
+      { title: 'Automatisch geprüft', lines: ['Kontrast mind. 4,5\u00a0:\u00a01, Schrift mind. 11\u00a0px', 'Kein Text läuft über, läuft offline', 'Rechner ergibt die Werte im Deck'] },
+    ] as Card[],
+    principle: { kicker: 'Grundsatz', text: 'Wie im [KI-Pilot](#scene-16): Die KI schlägt vor, Menschen entscheiden.' } as Statement,
+  },
+});
+
 // ─── Listen für Navigation, Übersicht und Presenter ─────────────────────────
 
 export const MAIN_SCENES: SceneBase[] = [
@@ -1246,7 +1268,7 @@ export const MAIN_SCENES: SceneBase[] = [
   s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22,
 ];
 
-export const BACKUP_SCENES: SceneBase[] = [b1, b2, b3, b4, b5, b6, b7, b8];
+export const BACKUP_SCENES: SceneBase[] = [b1, b2, b3, b4, b5, b6, b7, b8, b9];
 
 // ─── Rechner (Szene 18) ─────────────────────────────────────────────────────
 // Formeln aus dem Anhang (B5, B7). Bei Standardwerten muss der Rechner exakt das Deck ergeben:

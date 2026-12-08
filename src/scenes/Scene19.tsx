@@ -31,7 +31,7 @@ export default function Scene19({step}: SceneProps) {
           <CaptionArea scene={s19}/>
           <LinkChip link={b.link}/>
         </div>
-        <div className="s19-after-cards">
+        <div className="s19-after-cards stagger">
           {b.after.map(a => (
             <InfoCard key={a.stage} title={<StagePill stage={a.stage}/>} lines={a.lines} dense/>
           ))}

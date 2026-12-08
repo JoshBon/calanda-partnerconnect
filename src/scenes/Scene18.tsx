@@ -14,10 +14,10 @@ export default function Scene18({step}: SceneProps) {
         <div role="row" className="s18-kpi-row s18-kpi-head caption muted">
           <span role="columnheader">Kennzahl</span><span role="columnheader">Heute → Ziel</span><span role="columnheader">Messung</span><span role="columnheader">Verantwortlich</span>
         </div>
-        {b.kpiRows.map(k => (
+        {b.kpiRows.map((k, i) => (
           <div role="row" key={k.label} className="s18-kpi-row">
             <span role="cell" className="card-title">{k.label}</span>
-            <span role="cell" className="step s18-val">{k.before} → <span className={k.key ? 'accent' : undefined}><Rich text={k.after}/></span></span>
+            <span role="cell" className="step s18-val">{k.before} <span className="s18-after" style={{'--i': i} as React.CSSProperties}>→ <span className={k.key ? 'accent' : undefined}><Rich text={k.after}/></span></span></span>
             <span role="cell" className="caption">{k.method}</span>
             <span role="cell" className="caption muted">{k.owner}</span>
           </div>

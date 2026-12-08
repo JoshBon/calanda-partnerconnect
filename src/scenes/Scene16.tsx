@@ -22,12 +22,12 @@ export default function Scene16({step}: SceneProps) {
         </div>
         <Reveal show={step >= 2} className="s16-pilot">
           <p className="kicker kt-kicker"><Rich text={b.pilotLabel}/></p>
-          <div className="s16-targets">
+          <div className="s16-targets stagger">
             {b.pilotTargets.map(t => <KpiTile key={t.label} kpi={t} compact run={step >= 2}/>)}
           </div>
         </Reveal>
       </div>
-      <Reveal show={step >= 3} className="s16-cards">
+      <Reveal show={step >= 3} className="s16-cards stagger">
         {b.cards.map(c => <InfoCard key={c.title} title={c.title} lines={c.lines} dense/>)}
       </Reveal>
       <div className="bottom-row">

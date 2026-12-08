@@ -2,7 +2,7 @@ import type {ComponentType} from 'react';
 import type {DemoCue as DemoData, SceneBase} from '../content/scenes.de';
 import {DemoCue} from '../components/DemoCue';
 import {KickerTitle} from '../components/ui';
-import {B1, B2, B3, B4, B5, B6, B7, B8} from './Backups';
+import {B1, B2, B3, B4, B5, B6, B7, B8, B9} from './Backups';
 import Scene01 from './Scene01';
 import Scene02 from './Scene02';
 import Scene03 from './Scene03';
@@ -69,6 +69,7 @@ const REGISTRY: Record<string, ComponentType<SceneProps>> = {
   'backup-6': B6,
   'backup-7': B7,
   'backup-8': B8,
+  'backup-9': B9,
 };
 
 export const sceneComponent = (id: string): ComponentType<SceneProps> => REGISTRY[id] ?? Placeholder;

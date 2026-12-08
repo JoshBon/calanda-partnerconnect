@@ -8,6 +8,7 @@ export default function Scene22({step}: SceneProps) {
   return (
     <div className="scene-pad s22">
       <img className="s22-img" src={b.image.src} alt={b.image.alt}/>
+      <span className="s22-glow" aria-hidden/>
       <div className="s22-copy">
         <KickerTitle kicker={s22.kicker} title={s22.title}/>
         <div className="s22-pills">{s22.pills.map(g => <PillGroup key={g.stage} group={g}/>)}</div>
@@ -15,7 +16,7 @@ export default function Scene22({step}: SceneProps) {
         <p className="card-title accent">{b.target}</p>
         <Reveal show={step >= 1} className="s22-asks">
           <p className="kicker kt-kicker">{b.asksTitle}</p>
-          <ol>
+          <ol className="stagger">
             {b.asks.map((a, i) => <li key={a}><StepCircle>{i + 1}</StepCircle><span className="body">{a}</span></li>)}
           </ol>
         </Reveal>

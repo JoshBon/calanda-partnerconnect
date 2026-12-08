@@ -1,7 +1,7 @@
-// Backup-Szenen B1–B8 (Anhang). Dichter als die Hauptszenen, aber nie unter 11 px.
-import {b1, b2, b3, b4, b5, b6, b7, b8, type Card, type Stage} from '../content/scenes.de';
+// Backup-Szenen B1–B9 (Anhang). Dichter als die Hauptszenen, aber nie unter 11 px.
+import {b1, b2, b3, b4, b5, b6, b7, b8, b9, type Card, type Stage} from '../content/scenes.de';
 import {Rich} from '../components/Rich';
-import {DataTable, InfoCard, KickerTitle, PillGroup, ReqTag, Segmented, StagePill, useStepped} from '../components/ui';
+import {DataTable, InfoCard, KickerTitle, PillGroup, ReqTag, Segmented, StagePill, StatementBox, StepRow, useStepped} from '../components/ui';
 import type {SceneProps} from './index';
 
 const sceneLabel = (href: string) => (href.startsWith('#backup-') ? `B${href.slice(8)}` : href.slice(7));
@@ -146,6 +146,25 @@ export function B8(_: SceneProps) {
         <p className="caption grow"><b>{b.overall.split(':')[0]}:</b>{b.overall.slice(b.overall.indexOf(':') + 1)}</p>
         <p className="caption muted b8-sources">{b.sources}</p>
       </div>
+    </div>
+  );
+}
+
+/** B9: Arbeitsweise und KI-Nutzung (neu, nicht im Deck; siehe REVIEW.md). */
+export function B9(_: SceneProps) {
+  const b = b9.body;
+  return (
+    <div className="scene-pad">
+      <KickerTitle kicker={b9.kicker} title={b9.title}/>
+      <div className="b9-steps"><StepRow steps={b.steps} shown={b.steps.length}/></div>
+      <div className="b9-cards stagger">
+        {b.cards.map(c => (
+          <InfoCard key={c.title} title={c.title} dense>
+            <ul className="bullets b-list">{c.lines.map(l => <li key={l} className="body"><Rich text={l}/></li>)}</ul>
+          </InfoCard>
+        ))}
+      </div>
+      <div className="b9-principle"><StatementBox statement={b.principle}/></div>
     </div>
   );
 }
