@@ -390,7 +390,7 @@ a { color: inherit; }
 .legend { color: var(--ink-muted); }
 .legend .assumption-mark { vertical-align: baseline; }
 
-/* ─── Phase 2: weitere Bausteine ───────────────────────────────────────── */
+/* ─── Weitere Bausteine ────────────────────────────────────────────── */
 
 .segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-full); background: var(--surface-card); }
 .seg-btn { height: 28px; padding: 0 12px; border-radius: var(--radius-full); color: var(--ink); white-space: nowrap; }
@@ -605,3 +605,11 @@ a { color: inherit; }
 .b8-col .b-list { gap: 2px; }
 .b-overall { margin-top: auto; padding-top: 2px; }
 .b8-row { margin-top: 8px; }
+
+/* ─── Druckansicht (?print=1, PDF-Export) ──────────────────────────────── */
+@page { size: 1920px 1080px; margin: 0; }
+.print { width: 1920px; }
+.print-page { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--surface); color: var(--ink); break-after: page; }
+.print-stage { transform: scale(2); }
+.print .reveal, .print * { transition: none !important; }
+.print .drawer-trigger, .print .link-chip { display: none; }

@@ -9,12 +9,14 @@ import {sceneComponent} from './scenes';
 import {BottomBar, Rail, TopBar} from './shell/Chrome';
 import {Notes, Overview, Sources} from './shell/Overlays';
 import Presenter from './shell/Presenter';
+import Print from './shell/Print';
 import {CHANNEL, type Msg} from './shell/channel';
 
-const IS_PRESENTER = new URLSearchParams(location.search).has('presenter');
+const QUERY = new URLSearchParams(location.search);
 
 export default function App() {
-  return IS_PRESENTER ? <Presenter/> : <Pitch/>;
+  if (QUERY.has('print')) return <Print/>;
+  return QUERY.has('presenter') ? <Presenter/> : <Pitch/>;
 }
 
 /** Bühne 960 × 540, gleichmässig skaliert in den freien Platz. */

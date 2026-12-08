@@ -28,12 +28,12 @@ function DemoScene({scene}: SceneProps) {
   return <DemoCue scene={scene} cue={scene.body as DemoData}/>;
 }
 
-/** Noch nicht gebaute Szene (Phase 2). */
+/** Rückfall, falls eine Szene keine Komponente hat. */
 function Placeholder({scene}: SceneProps) {
   return (
     <div className="scene-pad">
       <KickerTitle kicker={scene.kicker} title={scene.title} pills={scene.pills}/>
-      <p className="caption placeholder-note">Diese Szene wird in Phase 2 gebaut.</p>
+      <p className="caption placeholder-note">Für diese Szene gibt es noch kein Layout.</p>
     </div>
   );
 }
